@@ -4,15 +4,16 @@ lines = input_text.splitlines()
 
 # Part 1:
 
+location_columns = [
+    [x for x, char in enumerate(line) if char == "#"]
+    for line in lines
+]
+
 num_orth_squares = 0
 
-for start_y, line in enumerate(lines[:-1]):
-    for start_x, start in enumerate(line[:-1]):
-        if start != '#':
-            continue
-        for end_x in range(start_x + 1, len(line)):
-            if line[end_x] != '#':
-                continue
+for start_y, columns in enumerate(location_columns[:-1]):
+    for i, start_x in enumerate(columns[:-1]):
+        for end_x in columns[i + 1:]:
             width = end_x - start_x
             end_y = start_y + width
             if len(lines) > end_y \
