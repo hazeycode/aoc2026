@@ -12,9 +12,20 @@ def shortest_repeating_pattern(code):
         else:
             return "".join(pattern.get(i, "r") for i in range(pattern_len))
 
+
 barcodes = open("input.txt").read().split()
 
-instr_count = sum(len(shortest_repeating_pattern(code)) for code in barcodes)
+# Part 1:
 
-print("Part 1: " + str(instr_count) + " instructions.")
+part1_instr_count = sum( \
+    len(shortest_repeating_pattern(code)) for code in barcodes)
+
+print("Part 1: " + str(part1_instr_count) + " instructions.")
+
+
+# Part 2:
+
+part2_instr_count = len(shortest_repeating_pattern("".join(barcodes)))
+
+print("Part 2: " + str(part2_instr_count) + " instructions.")
 
