@@ -1,0 +1,31 @@
+from dataclasses import dataclass
+
+@dataclass
+class InstrAppend:
+    value: int
+
+@dataclass
+class InstrMul
+    value: int
+
+@dataclass
+class InstrDiv
+    value: int
+
+@dataclass
+class InstrReplace:
+    a: int
+    b: int
+
+@dataclass
+class InstrOct:
+    pass
+
+@dataclass
+class InstrBksp:
+    pass
+
+Instruction = \
+    InstrAppend | InstrMul | InstrDiv | InstrReplace | InstrOct | InstrBksp
+
+
