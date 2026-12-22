@@ -92,13 +92,38 @@ input_text = open("input.txt").read()
 
 buttons = [parse(x) for x in input_text.split()]
 
-possible_numbers = set()
+
+# Part 1:
+
+part1_possible_numbers = set()
 
 for combo in product(buttons, repeat=3):
     value = 0
     for btn in combo:
         value = btn.apply(value)
-    possible_numbers.add(value)
+    part1_possible_numbers.add(value)
 
-print("Part 1 answer: " + str(sum(possible_numbers)))
+print("Part 1 answer: " + str(sum(part1_possible_numbers)))
+
+
+# Part 2:
+
+part2_possible_numbers = set({0})
+
+for first_btn in (b for b in buttons \
+    if not isinstance(b, (BtnMul, BtnDiv,BtnOct, BtnBksp))):
+
+    stack = [first_btn.apply(0)]
+    while stack:
+        value = stack.pop()
+
+        if value > 9999 or value in part2_possible_numbers:
+            continue
+
+        part2_possible_numbers.add(value)
+
+        for next_btn in buttons:
+            stack.append(next_btn.apply(value))
+
+print("Part 2 answer " + str(sum(part2_possible_numbers)))
 
